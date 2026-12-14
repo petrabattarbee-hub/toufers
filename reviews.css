@@ -1,0 +1,99 @@
+/* PERFORMANCE REPORT */
+
+.report {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 36px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+.report-photo {
+  width: 170px;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+}
+
+.report-title {
+  font-family: 'Indie Flower', cursive;
+  font-weight: 700;
+  font-size: 20px;
+  margin: 14px 0 22px;
+}
+
+.ratings {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) auto;
+  row-gap: 18px;
+  font-size: 15px;
+  letter-spacing: .3px;
+}
+
+.ratings dd {
+  letter-spacing: 1px;
+}
+
+.report-note {
+  font-size: 13px;
+  margin-top: 22px;
+}
+
+/* AWARDS */
+
+.awards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 30px 40px;
+  padding-bottom: 50px;
+}
+
+.award {
+  text-align: center;
+}
+
+.trophy {
+  position: relative;
+  width: 260px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.trophy img {
+  display: block;
+  width: 100%;
+}
+
+/* the words sit on the gold plate near the bottom of the trophy image */
+.plaque {
+  position: absolute;
+  left: 27%;
+  right: 27%;
+  top: 83.5%;
+  transform: translateY(-50%);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 9.5px;
+  line-height: 1.15;
+  color: #1E1608;
+}
+
+.award figcaption {
+  font-size: 15px;
+  letter-spacing: .3px;
+  line-height: 1.55;
+  margin-top: 10px;
+  padding: 0 6px;
+}
+
+@media (max-width: 700px) {
+  .report {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .ratings {
+    grid-template-columns: auto auto;
+    column-gap: 30px;
+  }
+}

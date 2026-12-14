@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toufers Digital Scrapbook - Sophias World</title>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Caveat:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="letters.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="site-title" href="index.html">Toufers Digital Scrapbook</a>
+  <ul class="nav">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="sophias-world.html" aria-current="page">Sophias World</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li><a href="map.html">Map of your world</a></li>
+  </ul>
+</header>
+
+<div class="banner" style="background-image: url(images/banner-seashells.jpg); background-position: center bottom;">
+  <h1>Sophias World</h1>
+</div>
+
+<section class="letters-section">
+  <header class="header">
+    <div class="subtitle">The correspondence collection</div>
+    <h2 class="letters-title">Letters to Sophia ♡</h2>
+    <p>Little notes from the people who love you.</p>
+  </header>
+
+  <div class="letters" id="letterGrid"></div>
+</section>
+
+<div class="overlay" id="overlay">
+
+  <button class="close" onclick="closeLetter()" aria-label="Close letter">×</button>
+
+  <div class="animation-stage" id="animationStage">
+    <div class="animated-envelope">
+      <div class="back"></div>
+      <div class="paper-slip" id="paperSlip"></div>
+      <div class="flap" id="flap"></div>
+      <div class="front"></div>
+    </div>
+  </div>
+
+  <article class="open-spread" id="openSpread">
+    <div class="photo-side">
+      <div class="photo-frame">
+        <img id="letterPhoto" alt="A favorite memory">
+        <div class="photo-placeholder" id="photoPlaceholder">♡</div>
+        <div class="photo-caption" id="photoCaption"></div>
+      </div>
+    </div>
+
+    <div class="message-side">
+      <div class="message-content">
+        <div class="eyebrow">A little note for Sophia</div>
+        <h2 id="letterTitle"></h2>
+        <div class="message" id="letterMessage"></div>
+        <div class="signature" id="letterSignature"></div>
+        <div class="decoration">♡ ✧ ♡</div>
+      </div>
+    </div>
+  </article>
+</div>
+
+<script src="letters.js"></script>
+<script src="letters-app.js"></script>
+</body>
+</html>

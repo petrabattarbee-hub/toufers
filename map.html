@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toufers Digital Scrapbook - Map of your world</title>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="postcards.css">
+<style>
+  .world-map {
+    display: block;
+    width: min(1000px, 100%);
+    margin: 0 auto 50px;
+  }
+
+  .postcard-section {
+    width: min(1000px, 100%);
+    margin: 0 auto 30px;
+  }
+
+  .carousel {
+    position: relative;
+    width: min(830px, 100%);
+    margin: 30px auto 20px;
+  }
+
+  .carousel-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+
+  .carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carousel-track img {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 560px;
+    object-fit: contain;
+    scroll-snap-align: center;
+  }
+
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: #ffffffd0;
+    color: var(--site-heading);
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px #0003;
+  }
+
+  .carousel-btn.prev { left: 10px; }
+  .carousel-btn.next { right: 10px; }
+
+  .carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .carousel-dots button {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: none;
+    background: #0003;
+    cursor: pointer;
+  }
+
+  .carousel-dots button[aria-current="true"] {
+    background: #000a;
+  }
+
+  @media (max-width: 700px) {
+    .carousel-track img {
+      height: 380px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="site-title" href="index.html">Toufers Digital Scrapbook</a>
+  <ul class="nav">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="sophias-world.html">Sophias World</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li><a href="map.html" aria-current="page">Map of your world</a></li>
+  </ul>
+</header>
+
+<div class="banner" style="background-image: url(images/banner-sky.jpg); background-position: top center;">
+  <h1>Map of your world</h1>
+</div>
+
+<section class="section sky">
+  <div class="section-inner">
+    <img class="world-map" id="worldMap" alt="Illustrated map of Sophias World">
+
+    <div class="postcard-section">
+      <div class="postcard-heading">
+        <h2>Postcards from Sophias World</h2>
+        <p>Click a postcard to take a closer look.</p>
+      </div>
+
+      <div class="postcard-stand">
+        <div class="stand-label">✦ ✦</div>
+        <div class="postcard-grid" id="postcardGrid"></div>
+        <div class="stand-bottom">A LITTLE PIECE OF OUR WORLD ♡</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="carousel" aria-label="Photo slideshow">
+    <div class="carousel-track" id="carouselTrack"></div>
+    <button class="carousel-btn prev" id="prevPhoto" aria-label="Previous photo">‹</button>
+    <button class="carousel-btn next" id="nextPhoto" aria-label="Next photo">›</button>
+    <div class="carousel-dots" id="carouselDots"></div>
+  </div>
+</section>
+
+<div class="postcard-overlay" id="postcardOverlay">
+  <button class="close-postcard" id="closePostcard" aria-label="Close">×</button>
+  <div class="zoom-instruction">Click the postcard to turn it over ✦</div>
+</div>
+
+<script src="map.js"></script>
+<script>
+  document.getElementById("worldMap").src = mapImage;
+
+  // POSTCARDS
+
+  const postcardGrid = document.getElementById("postcardGrid");
+  postcards.forEach((card) => {
+    const el = document.createElement("div");
+    el.className = "postcard";
+    el.innerHTML = `
+      <div class="card-inner">
+        <div class="card-front">
+          <span class="pin">✦</span>
+          <div class="postcard-art"></div>
+          <h3></h3>
+          <span class="tap-label">CLICK TO OPEN</span>
+        </div>
+        <div class="card-back">
+          <span class="stamp">✉</span>
+          <div class="back-label">A POSTCARD FROM</div>
+          <h3></h3>
+          <div class="postmark">✦ ✦ ✦</div>
+          <p></p>
+          <div class="back-footer">With love, always ♡</div>
+        </div>
+      </div>`;
+    const art = el.querySelector(".postcard-art");
+    art.classList.add(`${card.color || "jardin"}-art`);
+    if (card.photo) {
+      art.classList.add("has-photo");
+      art.style.backgroundImage = `url("${card.photo}")`;
+    } else {
+      art.textContent = card.symbol || "✦";
+    }
+    el.querySelectorAll("h3").forEach((h) => (h.textContent = card.place));
+    el.querySelector(".card-back p").textContent = card.message;
+    postcardGrid.appendChild(el);
+  });
+
+  (function () {
+    const overlay = document.getElementById("postcardOverlay");
+    const closeButton = document.getElementById("closePostcard");
+    const instruction = overlay.querySelector(".zoom-instruction");
+    let activeCard = null;
+    let placeholder = null;
+
+    function openCard(card) {
+      activeCard = card;
+      placeholder = document.createElement("div");
+      card.replaceWith(placeholder);
+      card.classList.add("active");
+      overlay.appendChild(card);
+      overlay.classList.add("open");
+      instruction.textContent = "Click the postcard to turn it over ✦";
+    }
+
+    function closeCard() {
+      if (!activeCard) return;
+      activeCard.classList.remove("active", "flipped");
+      placeholder.replaceWith(activeCard);
+      overlay.classList.remove("open");
+      activeCard = null;
+    }
+
+    postcardGrid.querySelectorAll(".postcard").forEach((card) => {
+      card.addEventListener("click", () => {
+        if (!activeCard) {
+          openCard(card);
+        } else if (activeCard === card) {
+          card.classList.toggle("flipped");
+          instruction.textContent = card.classList.contains("flipped")
+            ? "Click again to turn back ✦"
+            : "Click the postcard to turn it over ✦";
+        }
+      });
+    });
+
+    closeButton.addEventListener("click", closeCard);
+    overlay.addEventListener("click", (e) => { if (e.target === overlay) closeCard(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeCard(); });
+  })();
+
+  // PHOTO CAROUSEL
+
+  const track = document.getElementById("carouselTrack");
+  const dots = document.getElementById("carouselDots");
+
+  carouselPhotos.forEach((src, i) => {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = `Memory ${i + 1}`;
+    img.loading = i === 0 ? "eager" : "lazy";
+    track.appendChild(img);
+
+    const dot = document.createElement("button");
+    dot.setAttribute("aria-label", `Show photo ${i + 1}`);
+    dot.addEventListener("click", () => goTo(i));
+    dots.appendChild(dot);
+  });
+
+  function current() {
+    return Math.round(track.scrollLeft / track.clientWidth);
+  }
+
+  function goTo(i) {
+    const n = carouselPhotos.length;
+    track.scrollTo({ left: ((i + n) % n) * track.clientWidth });
+  }
+
+  function updateDots() {
+    const i = current();
+    [...dots.children].forEach((d, j) => d.setAttribute("aria-current", j === i));
+  }
+
+  document.getElementById("prevPhoto").addEventListener("click", () => goTo(current() - 1));
+  document.getElementById("nextPhoto").addEventListener("click", () => goTo(current() + 1));
+  track.addEventListener("scroll", updateDots, { passive: true });
+  updateDots();
+</script>
+</body>
+</html>

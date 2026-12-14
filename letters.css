@@ -1,5 +1,5 @@
 :root {
-  --yellow: #FFFBD0;
+  --yellow: #FFFBD3;
   --blue: #244E86;
   --pale-blue: #D8E8F0;
   --soft-blue: #A9C6D8;
@@ -7,17 +7,10 @@
   --text: #284B78;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
+.letters-section {
   background: var(--yellow);
   color: var(--text);
   font-family: 'Nunito', sans-serif;
-  min-height: 100vh;
   padding: 65px 7%;
 }
 
@@ -28,7 +21,7 @@ body {
   margin-bottom: 55px;
 }
 
-.header h1 {
+.header .letters-title {
   font-family: 'Patrick Hand', cursive;
   font-size: clamp(42px, 6vw, 60px);
   font-weight: 400;
@@ -378,7 +371,7 @@ body {
 /* MOBILE */
 
 @media(max-width: 700px) {
-  body {
+  .letters-section {
     padding: 40px 5%;
   }
 

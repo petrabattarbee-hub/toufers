@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toufers Digital Scrapbook - Reviews</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="reviews.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="site-title" href="index.html">Toufers Digital Scrapbook</a>
+  <ul class="nav">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="sophias-world.html">Sophias World</a></li>
+    <li><a href="reviews.html" aria-current="page">Reviews</a></li>
+    <li><a href="map.html">Map of your world</a></li>
+  </ul>
+</header>
+
+<div class="banner" style="background-image: url(images/banner-swirl.jpg);">
+  <h1>Reviews</h1>
+</div>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="report">
+      <img class="report-photo" id="reportPhoto" alt="Sophia">
+      <div>
+        <h2 class="report-title" id="reportTitle"></h2>
+        <dl class="ratings" id="ratings"></dl>
+        <p class="report-note" id="reportNote"></p>
+      </div>
+    </div>
+
+    <h2 class="section-title">The Official Sophia Awards!</h2>
+    <div class="awards" id="awards"></div>
+  </div>
+</section>
+
+<script src="reviews.js"></script>
+<script>
+  document.getElementById("reportPhoto").src = report.photo;
+  document.getElementById("reportTitle").textContent = report.title;
+  document.getElementById("reportNote").textContent = report.note;
+
+  const ratings = document.getElementById("ratings");
+  report.ratings.forEach(({ label, stars }) => {
+    const dt = document.createElement("dt");
+    dt.textContent = label;
+    const dd = document.createElement("dd");
+    dd.textContent = "★".repeat(stars) + "☆".repeat(5 - stars);
+    dd.setAttribute("aria-label", `${stars} out of 5`);
+    ratings.append(dt, dd);
+  });
+
+  const grid = document.getElementById("awards");
+  awards.forEach(({ plaque, caption }) => {
+    const award = document.createElement("figure");
+    award.className = "award";
+    award.innerHTML = `
+      <div class="trophy">
+        <img src="images/trophy.png" alt="">
+        <span class="plaque"></span>
+      </div>
+      <figcaption></figcaption>`;
+    award.querySelector(".plaque").textContent = plaque || "";
+    award.querySelector("figcaption").textContent = caption;
+    grid.appendChild(award);
+  });
+</script>
+</body>
+</html>

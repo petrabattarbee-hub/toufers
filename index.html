@@ -46,6 +46,77 @@
     font-size: 15px;
     color: #355D86;
   }
+
+  /* The cards drop in blank and develop like Polaroids.
+     The script at the bottom adds "blank", then "develop" once a card is
+     on screen and its picture has loaded. */
+
+  .home-card .thumb {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .home-card .thumb::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background:
+      radial-gradient(circle at 30% 25%, #8FA3A055, transparent 60%),
+      linear-gradient(160deg, #4B5C5E, #2F3B40 55%, #45504C);
+  }
+
+  .home-card.blank { opacity: 0; }
+  .home-card.blank .thumb::after { opacity: 1; }
+
+  .home-card.develop {
+    animation: drop-in .8s var(--wait) cubic-bezier(.2,.8,.3,1) backwards;
+  }
+
+  /* A copy of the picture does the blurring, so the frame stays crisp */
+  .home-card.develop .thumb::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    background: inherit;
+    animation: develop 3.4s calc(var(--wait) + .8s) linear backwards;
+  }
+
+  .home-card.develop .thumb::after {
+    animation: film-clears 2.6s calc(var(--wait) + .8s) ease-in backwards;
+  }
+
+  .home-card.develop h2,
+  .home-card.develop p {
+    animation: write .9s calc(var(--wait) + 3.7s) ease-in-out backwards;
+  }
+
+  .home-card.develop p { animation-delay: calc(var(--wait) + 4.2s); }
+
+  @keyframes drop-in {
+    0% { opacity: 0; translate: 0 -160px; rotate: -28deg; scale: .6; }
+    60% { opacity: 1; translate: 0 10px; rotate: 5deg; scale: 1.05; }
+    80% { translate: 0 -5px; rotate: -2deg; scale: 1; }
+    100% { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; }
+  }
+
+  @keyframes develop {
+    0% { filter: blur(9px) sepia(.65) saturate(.15) contrast(.6) brightness(.95); }
+    45% { filter: blur(4px) sepia(.6) saturate(.25) contrast(.8) brightness(.95); }
+    92% { filter: blur(0) sepia(0) saturate(1) contrast(1) brightness(1); }
+    95% { filter: blur(0) sepia(0) saturate(1.1) contrast(1) brightness(1.2); }
+    100% { filter: blur(0) sepia(0) saturate(1) contrast(1) brightness(1); }
+  }
+
+  @keyframes film-clears {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+
+  @keyframes write {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
 </style>
 </head>
 <body>
@@ -81,6 +152,32 @@
     <p>Postcards and memories</p>
   </a>
 </main>
+
+<script>
+  // Develop each card the first time it comes on screen.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const pictureReady = (card) => {
+      const address = getComputedStyle(card.querySelector(".thumb")).backgroundImage.slice(5, -2);
+      const picture = new Image();
+      picture.src = address;
+      return picture.decode().catch(() => {});
+    };
+
+    const watcher = new IntersectionObserver((entries) => {
+      entries.filter((entry) => entry.isIntersecting).forEach(async ({ target: card }, order) => {
+        watcher.unobserve(card);
+        await pictureReady(card);
+        card.style.setProperty("--wait", `${0.2 + order * 0.45}s`);
+        card.classList.replace("blank", "develop");
+      });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll(".home-card").forEach((card) => {
+      card.classList.add("blank");
+      watcher.observe(card);
+    });
+  }
+</script>
 
 </body>
 </html>

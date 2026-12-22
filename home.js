@@ -5,14 +5,14 @@
 // keep in the square, and "turn" straightens a sideways photo.
 const openingPhotos = [
   { file: "photos/sophia-pinkwall-web.jpg", focus: "50% 40%" },
-  { file: "photos/memory-4.jpg", focus: "50% 45%" },
-  { file: "photos/memory-2.jpg", focus: "70% 50%" },
-  { file: "photos/memory-3.jpg", focus: "60% 50%" },
-  { file: "photos/memory-6.jpg" },
-  { file: "photos/memory-7.jpg", focus: "45% 50%" },
-  { file: "photos/memory-1.jpg", focus: "100% 50%" },
-  { file: "photos/memory-5.jpg", focus: "30% 50%" },
-  { file: "photos/memory-8.jpg", turn: 90 }
+  { file: "photos/WVDC.jpg", focus: "50% 45%" },
+  { file: "photos/jardin.jpg", focus: "70% 50%" },
+  { file: "photos/starbucks.jpg", focus: "60% 50%" },
+  { file: "photos/Yougurtland.jpg" },
+  { file: "photos/innout.jpg", focus: "45% 50%" },
+  { file: "photos/MVHS-1.jpg", focus: "100% 50%" },
+  { file: "photos/CuestaPark.jpg", focus: "30% 50%" },
+  { file: "photos/shoreline.jpg", turn: 90 }
 ];
 const openingTitle = "Toufers Digital Scrapbook";
 

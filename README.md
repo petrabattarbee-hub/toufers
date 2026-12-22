@@ -20,8 +20,7 @@ Double-click `index.html`, or run `python3 -m http.server` in this folder and op
 3. Save and refresh.
 
 - Letters: each letter has a `photo:`. Add `photoPosition: "top",` if a face gets cropped.
-- Map postcards: add `photo: "photos/....jpg",` to a postcard to put a photo on its front.
-- Map slideshow: the `carouselPhotos` list, in the order shown.
+- Map postcards: each card has a `photo:` for its back. The front shows its `symbol:`.
 - Home opening: the `openingPhotos` list at the top of `home.js`. The first one is the big one in the middle.
 - Reviews: `report.photo` is the picture beside the performance report.
 

@@ -25,73 +25,159 @@
   font-style: italic;
 }
 
-.postcard-stand {
-  position: relative;
-  max-width: 1000px;
-  margin: auto;
-  padding: 28px 24px 0;
-  background: linear-gradient(145deg,#EAF7FD,#DAF1FD 55%,#C9E7F6);
-  border: 2px solid #A9CFE3;
-  border-radius: 18px;
-  box-shadow:
-    0 5px 0 #A9CFE3,
-    0 10px 0 #8DBBD3,
-    0 18px 30px #244E8620,
-    inset 0 2px 6px white;
+/* THE RACK: a spinner stand with three wire faces */
+
+.rack {
+  --wire: #6E8FAB;
+  --wire-light: #C4D8E6;
+  max-width: 860px;
+  margin: 0 auto;
 }
 
-.postcard-stand::before {
+.rack-sign {
+  position: relative;
+  z-index: 2;
+  width: fit-content;
+  max-width: 90%;
+  margin: 0 auto 26px;
+  padding: 12px 34px 10px;
+  border: 3px solid var(--wire);
+  border-radius: 40px 40px 10px 10px;
+  background: #FFFBD3;
+  box-shadow: 0 5px 12px #244E8630, inset 0 0 0 3px #FFFEF8;
+  font-family: 'Indie Flower', cursive;
+  font-size: clamp(18px, 2.6vw, 26px);
+  text-align: center;
+}
+
+/* two little posts joining the sign to the rack */
+.rack-sign::after {
   content: "";
   position: absolute;
-  z-index: 0;
-  inset: 48px 14px 50px;
-  border-radius: 10px;
-  background: linear-gradient(145deg,#E5F4FC,#CBE7F6);
-  border: 1px solid #B4D7E9;
-  box-shadow: inset 0 4px 12px #729DB520;
-  pointer-events: none;
+  top: 100%;
+  left: 25%;
+  right: 25%;
+  height: 32px;
+  border: solid var(--wire);
+  border-width: 0 5px;
 }
 
-.stand-label {
+.rack-faces {
   position: relative;
-  z-index: 1;
-  text-align: center;
-  color: #244E86;
-  letter-spacing: 5px;
-  margin-bottom: 28px;
-  font-size: 13px;
-}
-
-.postcard-grid {
-  position: relative;
-  z-index: 1;
   display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 43px 22px;
-  padding: 18px 12px 32px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  perspective: 1300px;
 }
+
+.rack-face {
+  position: relative;
+  padding: 26px 20px 20px;
+  display: grid;
+  align-content: start;
+  gap: 34px;
+  border: 5px solid var(--wire);
+  border-radius: 10px;
+  /* wire mesh */
+  background:
+    repeating-linear-gradient(90deg, #8FACC366 0 2px, transparent 2px 26px),
+    repeating-linear-gradient(0deg, #8FACC34D 0 2px, transparent 2px 26px),
+    linear-gradient(#EDF6FB, #D5E8F3);
+  box-shadow: inset 0 0 0 1px var(--wire-light), inset 0 0 26px #244E8622;
+}
+
+.rack-face:nth-child(1) {
+  transform: rotateY(-24deg);
+  transform-origin: right center;
+  filter: brightness(.95);
+}
+
+.rack-face:nth-child(2) {
+  z-index: 1;
+}
+
+.rack-face:nth-child(3) {
+  transform: rotateY(24deg);
+  transform-origin: left center;
+  filter: brightness(.95);
+}
+
+.rack-pole {
+  width: 26px;
+  height: 58px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, #4F708C, #C4D8E6 40%, #6E8FAB 65%, #44637E);
+}
+
+.rack-base {
+  width: min(420px, 70%);
+  height: 44px;
+  margin: -8px auto 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 25%, #C4D8E6, #6E8FAB 60%, #4F708C);
+  box-shadow: 0 7px 0 #44637E, 0 20px 24px #244E8638;
+}
+
+/* A POCKET holds one card, with more of the same stacked behind it */
+
+.pocket {
+  position: relative;
+  aspect-ratio: 5 / 7;
+}
+
+.pocket::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #FFFEF8;
+  border: 1px solid #D6CDBD;
+  transform: translate(5px, -6px) rotate(1.4deg);
+  box-shadow: -4px 3px 0 -1px #F4EFE2, -4px 3px 0 0 #D6CDBD;
+}
+
+/* the wire lip that keeps the cards in */
+.pocket-wire {
+  position: absolute;
+  left: -9px;
+  right: -9px;
+  bottom: -11px;
+  height: 19%;
+  pointer-events: none;
+  border: 4px solid var(--wire);
+  border-top-width: 5px;
+  border-radius: 3px 3px 8px 8px;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 3px), var(--wire) calc(20% - 3px) 20%);
+  box-shadow: 0 4px 5px #244E8638, inset 0 2px 0 #C4D8E699;
+}
+
+/* THE CARDS */
 
 .postcard {
-  position: relative;
-  min-width: 0;
-  aspect-ratio: 4 / 3;
-  perspective: 1000px;
+  position: absolute;
+  inset: 0;
+  perspective: 1400px;
   cursor: pointer;
-  filter: drop-shadow(0 6px 5px #44301F25);
-  transition: transform .25s ease, filter .25s ease;
+  transition: transform .3s cubic-bezier(.2,.8,.3,1);
 }
 
-.postcard:hover:not(.active) {
-  transform: translateY(-5px);
-  filter: drop-shadow(0 11px 8px #44301F35);
+.pocket:nth-child(3n + 1) .postcard { transform: rotate(-1deg); }
+.pocket:nth-child(3n + 2) .postcard { transform: rotate(.8deg); }
+
+.pocket .postcard:hover,
+.pocket .postcard:focus-visible {
+  transform: translateY(-14px) rotate(-1.5deg);
+}
+
+.postcard:focus-visible {
+  outline: 3px dashed #244E86;
+  outline-offset: 5px;
 }
 
 .card-inner {
+  position: relative;
   width: 100%;
   height: 100%;
-  position: relative;
   transform-style: preserve-3d;
-  transition: transform .75s cubic-bezier(.2,.7,.2,1);
+  transition: transform .85s cubic-bezier(.3,.7,.2,1);
 }
 
 .postcard.flipped .card-inner {
@@ -102,42 +188,27 @@
 .card-back {
   position: absolute;
   inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  border: 8px solid #FFFEF8;
-  outline: 1px solid #C9BDA8;
-  box-shadow: 0 3px 0 #D2C7B5, 0 7px 12px #44301F20;
-  overflow: hidden;
+  background: #FFFEF8;
+  border: 1px solid #D6CDBD;
+  box-shadow: 0 5px 12px #44301F2E;
+  text-align: center;
 }
 
 .card-front {
-  background: #FFFBD0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 10px;
-}
-
-.pin {
-  color: #244E86;
-  font-size: 25px;
-  margin-bottom: 5px;
+  padding: 5.5%;
 }
 
 .postcard-art {
-  width: 76%;
-  height: 45%;
-  border: 3px solid #FFFEF8;
-  border-radius: 5px;
-  outline: 1px solid #D6C9B5;
-  box-shadow: 0 3px 7px #34485A35;
+  flex: 0 0 66%;
   display: grid;
   place-items: center;
-  font-size: clamp(28px,4vw,43px);
+  font-size: clamp(34px, 7vw, 74px);
   color: #244E86;
-  margin: 0 auto 8px;
 }
 
 .shoreline-art { background: linear-gradient(#A9C6D8 45%,#D8E8F0 46%,#8CB6C7); }
@@ -151,228 +222,177 @@
 .school-art { background: linear-gradient(#D8E8F0,#FFFBD0); }
 
 .card-front h3 {
-  font-size: clamp(15px,2vw,21px);
-  font-weight: normal;
-  margin: 2px 0 7px;
+  margin-top: 6%;
+  font-family: 'Indie Flower', cursive;
+  font-size: clamp(13px, 2.6vw, 25px);
+  line-height: 1.1;
   color: #244E86;
-}
-
-.tap-label {
-  font: 9px Arial,sans-serif;
-  letter-spacing: 2px;
-  color: #8496A4;
 }
 
 .card-back {
   transform: rotateY(180deg);
-  background-color: #FFFDF2;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 27px,
-    #D8E8F0 28px
-  );
-  padding: 16px 17px 12px;
+  padding: 4%;
+  color: #244E86;
+}
+
+.back-photo {
+  flex: 0 0 54%;
+  overflow: hidden;
+  container-type: size;
+  position: relative;
+}
+
+.back-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.back-photo img.turned {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100cqh;
+  height: 100cqw;
+  max-width: none;
+  transform: translate(-50%, -50%) rotate(var(--turn));
+}
+
+.back-photo.no-photo {
+  display: grid;
+  place-items: center;
+  font-size: 90px;
+}
+
+.back-words {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
-  color: #244E86;
-}
-
-.stamp {
-  position: absolute;
-  top: 8px;
-  right: 9px;
-  border: 1px dashed #A9C6D8;
-  padding: 3px 6px;
-  color: #7898B1;
-  font-size: 17px;
+  justify-content: center;
+  padding: 3% 3% 0;
 }
 
 .back-label {
-  font: 8px Arial,sans-serif;
+  font: 9px Arial, sans-serif;
   letter-spacing: 2px;
-  color: #8296A5;
-  margin: 2px 0 5px;
+  color: #6F8596;
 }
 
 .card-back h3 {
-  font-size: clamp(17px,2vw,22px);
-  font-weight: normal;
-  margin: 0;
-}
-
-.postmark {
-  font-size: 11px;
-  color: #A9C6D8;
-  margin: 3px 0 8px;
+  margin: 2px 0 6px;
+  font-family: 'Indie Flower', cursive;
+  font-size: 32px;
+  line-height: 1.15;
 }
 
 .card-back p {
-  font-size: clamp(11px,1.25vw,14px);
-  line-height: 1.55;
-  margin: 0;
-  max-width: 95%;
+  font-size: 19px;
+  line-height: 1.45;
 }
 
 .back-footer {
-  margin-top: auto;
-  padding-top: 8px;
-  font-size: 11px;
+  margin-top: 8px;
+  font-size: 13px;
   font-style: italic;
-  color: #7898B1;
+  color: #5F7F98;
 }
 
-/* Shelf ledges */
-.postcard:not(.active)::after {
-  content: "";
-  position: absolute;
-  height: 14px;
-  left: -10px;
-  right: -10px;
-  bottom: -12px;
-  background: linear-gradient(to bottom,#F0D9B7,#D6B68D 45%,#B58E64 85%,#98734E);
-  border: 1px solid #AD8961;
-  border-radius: 3px;
-  box-shadow: 0 3px 0 #8E6C49,0 6px 8px #49331F25;
-  z-index: 2;
-}
+/* A CARD TAKEN OFF THE RACK (map.html moves it in here) */
 
-.stand-bottom {
-  position: relative;
-  z-index: 1;
-  margin: 20px -24px 0;
-  padding: 16px;
-  background: linear-gradient(#B9DCEC,#8DBBD3);
-  border-top: 2px solid #E5F5FF;
-  color: #244E86;
-  text-align: center;
-  font: 9px Arial,sans-serif;
-  letter-spacing: 3px;
-}
-
-/* Zoom overlay */
 .postcard-overlay {
   position: fixed;
   inset: 0;
-  z-index: 999999;
+  z-index: 999;
   display: none;
   align-items: center;
   justify-content: center;
-  background: rgba(28,48,68,.78);
-  padding: 55px 20px 85px;
+  background: rgba(28,48,68,.8);
+  padding: 20px 20px 64px;
 }
 
 .postcard-overlay.open {
   display: flex;
 }
 
-/* The card is physically moved into this overlay by JavaScript */
 .postcard.active {
   position: relative;
-  flex: 0 0 auto;
-  width: min(570px, calc(100vw - 48px));
-  height: auto;
-  aspect-ratio: 4 / 3;
-  margin: auto;
-  transform: none !important;
-  filter: drop-shadow(0 18px 30px #0007);
-  cursor: pointer;
+  inset: auto;
+  flex: none;
+  aspect-ratio: 5 / 7;
+  width: min(470px, 100vw - 40px, (100vh - 110px) * 5 / 7);
+  animation: take-card .45s cubic-bezier(.2,.9,.3,1.1);
 }
 
-.postcard.active .card-front,
-.postcard.active .card-back {
-  border-width: 12px;
+@keyframes take-card {
+  from { opacity: 0; transform: translateY(60px) scale(.55) rotate(-6deg); }
 }
 
-.postcard.active .card-front h3,
-.postcard.active .card-back h3 {
-  font-size: clamp(23px,4vw,34px);
-}
-
-.postcard.active .card-back p {
-  font-size: clamp(15px,2.3vw,20px);
-  line-height: 1.65;
-  max-width: 90%;
-}
-
-.postcard.active .postcard-art {
-  font-size: 65px;
-}
-
-.postcard.active::after {
-  display: none;
-}
+.postcard.active .postcard-art { flex-basis: 80%; font-size: 150px; }
+.postcard.active .card-front h3 { font-size: 42px; }
 
 .zoom-instruction {
   position: absolute;
-  bottom: 28px;
+  bottom: 24px;
   left: 0;
   right: 0;
   text-align: center;
   color: white;
-  font: 13px Arial,sans-serif;
+  font: 14px Arial, sans-serif;
   letter-spacing: 1px;
   pointer-events: none;
 }
 
 .close-postcard {
   position: absolute;
-  top: 18px;
-  right: 22px;
-  color: white;
-  background: transparent;
+  top: 16px;
+  right: 18px;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
   border: 1px solid #ffffffa0;
   border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  font-size: 28px;
+  background: #1C3044CC;
+  color: white;
+  font-size: 27px;
+  line-height: 1;
   cursor: pointer;
-  z-index: 1000001;
 }
 
-@media (max-width: 600px) {
-  .postcard-grid {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 30px 14px;
-  }
-
-  .postcard-stand {
-    padding: 18px 12px 0;
-  }
-
-  .stand-bottom {
-    margin-left: -12px;
-    margin-right: -12px;
-  }
-
-  .card-back {
-    padding: 10px 8px 8px;
-  }
-
-  .card-back p {
-    font-size: 10px;
-    line-height: 1.35;
-  }
-
-  .postcard.active {
-    width: min(88vw, 460px);
-  }
-
-  .postcard.active .card-back {
-    padding: 20px;
-  }
-
-  .postcard.active .card-back p {
-    font-size: 16px;
-  }
+/* smaller words when the open card is small: phones and short windows */
+@media (max-width: 460px), (max-height: 700px) {
+  .card-back h3 { font-size: 24px; margin-bottom: 3px; }
+  .card-back p { font-size: 15.5px; line-height: 1.35; }
+  .back-label { display: none; }
+  .back-footer { margin-top: 4px; font-size: 12px; }
 }
 
-/* OPTIONAL PHOTO ON THE FRONT OF A POSTCARD */
+@media (max-width: 700px) {
+  .postcard-section {
+    padding: 28px 8px 36px;
+  }
 
-.postcard-art.has-photo {
-  background-size: cover;
-  background-position: center;
-  font-size: 0;
+  .rack-face {
+    padding: 16px 9px 14px;
+    gap: 24px;
+    border-width: 3px;
+  }
+
+  .rack-face:nth-child(1) { transform: rotateY(-16deg); }
+  .rack-face:nth-child(3) { transform: rotateY(16deg); }
+
+  .pocket-wire {
+    left: -5px;
+    right: -5px;
+    bottom: -8px;
+    border-width: 3px;
+  }
+
+  .postcard-art { flex-basis: 60%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .postcard, .card-inner { transition: none; }
+  .postcard.active { animation: none; }
 }

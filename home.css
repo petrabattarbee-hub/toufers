@@ -1,0 +1,265 @@
+/* Home page: the opening, and the three Polaroid cards. */
+
+.home-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 34px;
+  width: min(1000px, 100% - 40px);
+  margin: 60px auto 80px;
+}
+
+.home-card {
+  display: block;
+  text-decoration: none;
+  color: var(--site-heading);
+  background: white;
+  padding: 12px 12px 20px;
+  box-shadow: 2px 5px 18px #244E8625;
+  transition: transform .3s;
+}
+
+.home-card:nth-child(odd) { transform: rotate(-1.5deg); }
+.home-card:nth-child(even) { transform: rotate(1.5deg); }
+.home-card:hover { transform: translateY(-6px) rotate(0); }
+
+.home-card .thumb {
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+}
+
+.home-card h2 {
+  font-family: 'Indie Flower', cursive;
+  font-size: 30px;
+  text-align: center;
+  margin-top: 12px;
+}
+
+.home-card p {
+  text-align: center;
+  font-size: 15px;
+  color: #355D86;
+}
+
+/* The cards drop in blank and develop like Polaroids.
+   home.js adds "blank", then "develop" once a card is
+   on screen and its picture has loaded. */
+
+.home-card .thumb {
+  position: relative;
+  overflow: hidden;
+}
+
+.home-card .thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 30% 25%, #8FA3A055, transparent 60%),
+    linear-gradient(160deg, #4B5C5E, #2F3B40 55%, #45504C);
+}
+
+.home-card.blank { opacity: 0; }
+.home-card.blank .thumb::after { opacity: 1; }
+
+.home-card.develop {
+  animation: drop-in .8s var(--wait) cubic-bezier(.2,.8,.3,1) backwards;
+}
+
+/* A copy of the picture does the blurring, so the frame stays crisp */
+.home-card.develop .thumb::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  background: inherit;
+  animation: develop 3.4s calc(var(--wait) + .8s) linear backwards;
+}
+
+.home-card.develop .thumb::after {
+  animation: film-clears 2.6s calc(var(--wait) + .8s) ease-in backwards;
+}
+
+.home-card.develop h2,
+.home-card.develop p {
+  animation: write .9s calc(var(--wait) + 3.7s) ease-in-out backwards;
+}
+
+.home-card.develop p { animation-delay: calc(var(--wait) + 4.2s); }
+
+@keyframes drop-in {
+  0% { opacity: 0; translate: 0 -160px; rotate: -28deg; scale: .6; }
+  60% { opacity: 1; translate: 0 10px; rotate: 5deg; scale: 1.05; }
+  80% { translate: 0 -5px; rotate: -2deg; scale: 1; }
+  100% { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; }
+}
+
+@keyframes develop {
+  0% { filter: blur(9px) sepia(.65) saturate(.15) contrast(.6) brightness(.95); }
+  45% { filter: blur(4px) sepia(.6) saturate(.25) contrast(.8) brightness(.95); }
+  92% { filter: blur(0) sepia(0) saturate(1) contrast(1) brightness(1); }
+  95% { filter: blur(0) sepia(0) saturate(1.1) contrast(1) brightness(1.2); }
+  100% { filter: blur(0) sepia(0) saturate(1) contrast(1) brightness(1); }
+}
+
+@keyframes film-clears {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes write {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* THE OPENING: the timing lives in home.js */
+
+html.opening {
+  overflow: hidden;
+  background: #0B1B33;
+}
+
+/* Hides the page until the opening is ready, so it doesn't flash up first */
+html.opening body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: #0B1B33;
+}
+
+.opening-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  --hero: min(33vw, 46vh);
+}
+
+.opening-night {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 42%, #2F5C96 0, #16305A 38%, #0B1B33 75%);
+}
+
+.opening-star {
+  position: absolute;
+  color: #FFFBD3;
+  line-height: 1;
+}
+
+.opening-shaker {
+  position: absolute;
+  inset: 0;
+}
+
+.opening-polaroid {
+  position: absolute;
+  width: calc(var(--hero) * .66);
+  padding: calc(var(--hero) * .025) calc(var(--hero) * .025) calc(var(--hero) * .1);
+  background: white;
+  box-shadow: 0 14px 45px #0009;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.opening-polaroid.hero {
+  width: var(--hero);
+  padding: calc(var(--hero) * .04) calc(var(--hero) * .04) calc(var(--hero) * .15);
+  z-index: 2;
+}
+
+.opening-picture {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #2F3B40;
+}
+
+.opening-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.opening-picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: var(--film, 1);
+  background:
+    radial-gradient(circle at 30% 25%, #8FA3A055, transparent 60%),
+    linear-gradient(160deg, #4B5C5E, #2F3B40 55%, #45504C);
+}
+
+.opening-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5%;
+  z-index: 3;
+  padding: 0 5%;
+  text-align: center;
+  font-family: 'Indie Flower', cursive;
+  font-size: clamp(42px, 7.5vw, 104px);
+  line-height: 1.1;
+  color: #FFFBD3;
+  text-shadow: 0 0 12px #FFE58Acc, 0 0 40px #FFD75E99, 0 3px 10px #000c;
+}
+
+.opening-title span {
+  display: inline-block;
+  white-space: pre;
+  opacity: 0;
+}
+
+.opening-title .word {
+  opacity: 1;
+}
+
+.opening-shade {
+  position: absolute;
+  inset: 55% 0 0;
+  z-index: 2;
+  opacity: 0;
+  background: linear-gradient(transparent, #0B1B33E6 70%);
+}
+
+.opening-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: white;
+  opacity: 0;
+}
+
+.opening-skip {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  z-index: 6;
+  padding: 8px 14px;
+  background: none;
+  border: 0;
+  font-family: 'Indie Flower', cursive;
+  font-size: 19px;
+  color: #FFFBD3;
+  opacity: .7;
+  cursor: pointer;
+}
+
+@media(max-width: 700px) {
+  .opening-stage {
+    --hero: min(60vw, 40vh);
+  }
+
+  .opening-title {
+    font-size: 14vw;
+    bottom: 6%;
+  }
+}

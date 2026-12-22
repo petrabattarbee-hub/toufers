@@ -11,6 +11,7 @@ const letters = [
   {
     name: "Athena",
     photo: "photos/athena.jpg",
+    photoPosition: "top",
     caption: "One of our favorite days",
     message: "Sophia, I genuinely don't know what I would do without you. You make every ordinary day a little more interesting, and I am so grateful for all the memories we've made. Here's to many more adventures!",
     signature: "Love, Emma ♡"
@@ -39,6 +40,7 @@ const letters = [
   {
     name: "Petra",
     photo: "photos/petra.jpg",
+    photoPosition: "top",
     caption: "A moment to remember",
     message: "It has been such a pleasure watching you grow and accomplish so much. Keep being curious, thoughtful and wonderfully yourself. Your future is bright!",
     signature: "Warmly, Ms. Taylor"
@@ -81,6 +83,7 @@ const letters = [
   {
     name: "Ms Shiyo",
     photo: "photos/ms-shiyo.jpg",
+    photoPosition: "50% 15%",
     caption: "Together ♡",
     message: "Merry Christmas, Sophia! I hope your holiday season is filled with joy, love, and lots of laughter.",
     signature: "Ms Shiyo ♡"

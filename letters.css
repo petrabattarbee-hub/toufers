@@ -296,7 +296,8 @@
 
 .photo-frame img {
   width: 100%;
-  height: 420px;
+  height: auto;
+  max-height: 420px;
   object-fit: cover;
   display: block;
 }
@@ -390,7 +391,8 @@
   }
 
   .photo-frame img {
-    height: 260px;
+    height: auto;
+    max-height: 260px;
   }
 
   .message-side {

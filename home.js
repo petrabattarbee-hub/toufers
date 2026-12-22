@@ -4,7 +4,7 @@
 // eight more burst out around it. "focus" picks the part of the picture to
 // keep in the square, and "turn" straightens a sideways photo.
 const openingPhotos = [
-  { file: "photos/sophia-beach.jpg", focus: "100% 75%" },
+  { file: "photos/sophia-pinkwall-web.jpg", focus: "50% 40%" },
   { file: "photos/memory-4.jpg", focus: "50% 45%" },
   { file: "photos/memory-2.jpg", focus: "70% 50%" },
   { file: "photos/memory-3.jpg", focus: "60% 50%" },

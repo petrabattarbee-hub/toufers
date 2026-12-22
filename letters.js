@@ -5,6 +5,7 @@
 //   photo: "photos/athena.jpg",
 // If the picture gets cropped badly, add a line like  photoPosition: "top",
 // (other choices: "center", "bottom", or "50% 20%" for fine-tuning).
+// In a message or signature, \n starts a new line and \" is a quote mark.
 // A letter with no photo yet shows a soft blue heart instead.
 
 const letters = [
@@ -13,37 +14,37 @@ const letters = [
     photo: "photos/athena.jpg",
     photoPosition: "top",
     caption: "One of our favorite days",
-    message: "Sophia, I genuinely don't know what I would do without you. You make every ordinary day a little more interesting, and I am so grateful for all the memories we've made. Here's to many more adventures!",
-    signature: "Love, Emma ♡"
+    message: "Dear Sophia,\nHappy Holidays!! I hope (and know) you’re having a wonderful time. It is so wonderful to see you around this time of year because you temporarily get out of your seasonal depression to be extremely joyful. Your energy has been so infectious and wonderful and I am truly so happy to have you as a friend. We’re gonna have the best second semester Senior year ever.",
+    signature: "All the love, Thena"
   },
   {
-    name: "Maya",
-    photo: "photos/maya.jpg",
+    name: "Rowan",
+    photo: "photos/rowan.jpg",
     caption: "A day worth remembering",
-    message: "You are one of the funniest, kindest and most wonderfully chaotic people I know. Never change. Life would be significantly less entertaining without you!",
-    signature: "Lots of love, Olivia ♡"
+    message: "Sophia is the sweetest, most thoughtful girl ever! She’ll never fail to make you smile and is always a good time to be around. She is one of the most amazing friends you’ll ever have and I love her so so much!!",
+    signature: "Rowan ♡"
   },
   {
     name: "Elyse",
     photo: "photos/elyse.jpg",
-    caption: "Family moments",
-    message: "We are so proud of the person you are becoming. Your kindness, humor and determination make us proud every single day. We love you more than words can say.",
-    signature: "Love always, Mom & Dad"
+    caption: "Together ♡",
+    message: "what’s up sooooph. did you know that i love you and respect you so so so so much. you are so cool and talented and gorg (obvs) and funny and genuine and amazing. i’ve appreciated all our years of friendship so far and am sooooo happy that we get to spend our last year of high school together!! i know together we’ll have the best time with all our friends and can’t wait to make more viral reels. ok i love you lots and merry christmaaaaaas 😛😛",
+    signature: "Elyse ♡"
   },
   {
-    name: "Sam",
-    photo: "photos/sam.jpg",
+    name: "Stella",
+    photo: "photos/stella.jpg",
     caption: "A special memory",
-    message: "Thank you for being someone who makes even the smallest moments memorable. I hope you know how much happiness you bring to the people around you!",
-    signature: "Your friend, Charlotte ♡"
+    message: "Sophia,\nI hope you are having an absolute blast in your last year of high school! I don't know how I'm surviving without you and your bubbly and upbeat personality; you are always such a joy to be around! We have to hang out more during our school breaks so we can catch up. In the meantime, keep being your talented and beautiful self. Happy holidays! xoxoxooxoxox :D",
+    signature: "Love ya!\nStella ⭐"
   },
   {
     name: "Petra",
     photo: "photos/petra.jpg",
     photoPosition: "top",
     caption: "A moment to remember",
-    message: "It has been such a pleasure watching you grow and accomplish so much. Keep being curious, thoughtful and wonderfully yourself. Your future is bright!",
-    signature: "Warmly, Ms. Taylor"
+    message: "TOUFERSSSSS\nIm so so sooo proud to call you my best friend. I love alll the times we can hangout sporadically. Im so sooo proud of you for getting into LMU, Ik your future will be very sunny and bright!\nI am excited for all our collage excursions and fun times were we dont have to worry about curfews or driving restrictions. I am so sooo happy we get to have our trip of joy(and hopefully many many more!)  I love you so sooo much. Merry Christmas!!!!",
+    signature: "pretz"
   },
   {
     name: "Emmy",
@@ -56,36 +57,36 @@ const letters = [
     name: "Tati",
     photo: "photos/tati.jpg",
     caption: "Together ♡",
-    message: "Some friendships just make life better. Thank you for every laugh, every conversation and every ridiculous adventure. I wouldn't trade any of it.",
-    signature: "Love you, Sophie ♡"
+    message: "Merry Christmas Sophia!! I’m so grateful for you and am so glad to call you my friend. Your the most organized and funniest person I know LOVE YOU SOSOSOOS MUCH",
+    signature: "Tati ♡"
   },
   {
-    name: "Ida",
-    photo: "photos/ida.jpg",
+    name: "Veera",
+    photo: "photos/veera.jpg",
     caption: "Together ♡",
-    message: "Some friendships just make life better. Thank you for every laugh, every conversation and every ridiculous adventure. I wouldn't trade any of it.",
-    signature: "Love you, Sophie ♡"
+    message: "Hellooo!\nI miss you so much :( It’s always so much fun hanging out with you. You always want to go out and do something fun so there’s never a boring moment. I feel like we always do something different when we hang out which you don’t get with a lot of people. You’re so energetic and enthusiastic about a lot of things and I love that about you. Can’t wait til the next time we hang!",
+    signature: "Ily <3\nVeera :)"
   },
   {
     name: "Duru",
     photo: "photos/duru.jpg",
     caption: "Together ♡",
-    message: "Some friendships just make life better. Thank you for every laugh, every conversation and every ridiculous adventure. I wouldn't trade any of it.",
-    signature: "Love you, Sophie ♡"
+    message: "Dear Sophia,\nI don’t know if I’ve ever told you this in person, but ever since when the Mountain View studio opened up I’ve looked up to u and I can’t believe that now we dance with each other. You are an amazing dance but above all else you are a fantastic mentor to me and I’m so grateful that we dance together and that I can see you at school every day. I’m also very very sad that you are a senior and I’m going to miss you so so much next year, I don’t know what we are going to do without you. Please come back to visit all the time, and I hope that you have a lot of fun wherever life takes you next.",
+    signature: "XOXO Duru"
   },
   {
     name: "Ms Kato",
     photo: "photos/ms-kato.jpg",
     caption: "Together ♡",
-    message: "I have loved being your dance teacher throughout your entire high school career. It has been so fun watching you grow from a super bubbly, passionate young freshman girl who remembered every detail of all choreography to a young woman who still remembers every detail of choreography but is much more articulate, confident, and ambitious. You are a wonderful leader and role model to all, and you are always choosing kindness. Who knows what your future will bring, but I know it will be bright! Thank you so much for always staying true to yourself and modeling what it means to be a good human being. Also, thank you for acknowledging when I'm talking to the class. Your nods go a long way. You have no idea how much I've appreciated you nodding over the past 4 years! Happy holidays to you and your family.",
-    signature: "With love, as a teacher loves a student, Ms Kato ♡"
+    message: "Dear Sophia,\nI have loved being your dance teacher throughout your entire high school career. It has been so fun watching you grow from a super bubbly, passionate young freshman girl who remembered every detail of all choreography to a young woman who still remembers every detail of choreography but is much more articulate, confident, and ambitious. You are a wonderful leader and role model to all, and you are always choosing kindness. Who knows what your future will bring, but I know it will be bright! Thank you so much for always staying true to yourself and modeling what it means to be a good human being. Also, thank you for acknowledging when I'm talking to the class. Your nods go a long way. You have no idea how much I've appreciated you nodding over the past 4 years! Happy holidays to you and your family!",
+    signature: "With Love (as a teacher loves a student),\nMs. Kato"
   },
   {
     name: "Ms Shiyo",
     photo: "photos/ms-shiyo.jpg",
     photoPosition: "50% 15%",
     caption: "Together ♡",
-    message: "Merry Christmas, Sophia! I hope your holiday season is filled with joy, love, and lots of laughter.",
-    signature: "Ms Shiyo ♡"
+    message: "Merry Christmas, Sophia! I hope your holiday season is filled with joy, love, and lots of laughter!",
+    signature: "Ms. Shiyo"
   }
 ];

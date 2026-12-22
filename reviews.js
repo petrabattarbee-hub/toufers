@@ -29,5 +29,5 @@ const awards = [
   { plaque: "", caption: "Best collection of random things in your car" },
   { plaque: "", caption: "Most likley to kick people under the table in civis" },
   { plaque: "", caption: "Most likley to dare someone to try a weird food combo and get grossed out when they do" },
-  { plaque: "", caption: "--" }
+  { plaque: "", caption: "Sophia's amazingness is more than 2 standard deviations above the mean" }
 ];

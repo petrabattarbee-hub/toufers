@@ -6,7 +6,7 @@
 <title>Toufers Digital Scrapbook - Sophias World</title>
 <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Caveat:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
-<link rel="stylesheet" href="letters.css">
+<link rel="stylesheet" href="letters.css?v=2">
 </head>
 <body>
 
@@ -49,9 +49,12 @@
 
   <article class="open-spread" id="openSpread">
     <div class="photo-side">
-      <div class="photo-frame">
-        <img id="letterPhoto" alt="A favorite memory">
-        <div class="photo-placeholder" id="photoPlaceholder">♡</div>
+      <div class="photo-frame" id="photoFrame">
+        <div class="photo-window">
+          <img id="letterPhoto" alt="A favorite memory">
+          <div class="photo-film" id="photoFilm"></div>
+          <div class="photo-placeholder" id="photoPlaceholder">♡</div>
+        </div>
         <div class="photo-caption" id="photoCaption"></div>
       </div>
     </div>
@@ -66,9 +69,12 @@
       </div>
     </div>
   </article>
+
+  <button class="skip-reveal" id="skipReveal" type="button">Wiggle it to develop faster ✧ <span>tap to skip</span></button>
+  <div class="camera-flash" id="cameraFlash"></div>
 </div>
 
-<script src="letters.js"></script>
-<script src="letters-app.js"></script>
+<script src="letters.js?v=2"></script>
+<script src="letters-app.js?v=2"></script>
 </body>
 </html>

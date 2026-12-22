@@ -255,8 +255,6 @@
   border: 8px solid #E5EFF2;
   box-shadow: 0 15px 60px #142F5050;
   position: relative;
-  overflow: hidden;
-  animation: unfold .85s cubic-bezier(.2,.8,.2,1);
 }
 
 .open-spread.visible {
@@ -460,4 +458,204 @@ button.envelope-card:focus-visible {
 
 .open-spread {
   margin: auto;
+}
+
+/* POLAROID REVEAL
+   Envelope shakes, a blank Polaroid flies out and develops, then the letter
+   slides in. The timing lives in letters-app.js. */
+
+.overlay {
+  overflow-x: hidden;
+}
+
+.open-spread {
+  transition: background-color .7s, border-color .7s, box-shadow .7s;
+}
+
+.open-spread.unfold {
+  animation: unfold .85s cubic-bezier(.2,.8,.2,1);
+}
+
+.photo-side {
+  transition: background-color .7s;
+}
+
+/* Long letters: keep the photo beside the start of the message */
+.open-spread.long .photo-side {
+  align-items: flex-start;
+}
+
+.photo-frame {
+  position: relative;
+  z-index: 2;
+  transition: transform .9s cubic-bezier(.3,.9,.3,1);
+}
+
+.message-side {
+  transition: opacity .7s .25s, transform .8s .25s cubic-bezier(.2,.8,.2,1);
+}
+
+.photo-window {
+  position: relative;
+  overflow: hidden;
+}
+
+.photo-film {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 25%, #8FA3A055, transparent 60%),
+    linear-gradient(160deg, #4B5C5E, #2F3B40 55%, #45504C);
+}
+
+/* While the Polaroid has the stage, the letter around it is invisible */
+
+.overlay.revealing {
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.revealing .open-spread {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.revealing .photo-side {
+  background-color: transparent;
+}
+
+.revealing .message-side {
+  opacity: 0;
+  transform: translateX(60px);
+}
+
+.revealing .photo-frame {
+  transition: none;
+  transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(calc(-2deg + var(--tilt, 0deg))) scale(var(--zoom, 1));
+  box-shadow: 0 18px 50px #0D234080;
+}
+
+.revealing .photo-frame.waiting {
+  visibility: hidden;
+}
+
+.photo-caption.unwritten {
+  clip-path: inset(0 100% 0 0);
+}
+
+.photo-caption {
+  clip-path: inset(0 0 0 0);
+}
+
+.photo-caption.writing {
+  transition: clip-path 1s ease-in-out;
+}
+
+/* Envelope: a small blank Polaroid waits inside */
+
+/* The pocket meets the flap, so nothing shows until it opens */
+.animated-envelope .front {
+  clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
+}
+
+.paper-slip {
+  width: 130px;
+  left: 50%;
+  margin-left: -65px;
+  bottom: 6px;
+  background: white;
+  border: 0;
+  box-shadow: 0 2px 8px #244E8640;
+  transition: transform .5s cubic-bezier(.3,1.5,.5,1);
+}
+
+.paper-slip::before {
+  content: "";
+  position: absolute;
+  inset: 4px 4px 14px;
+  background: linear-gradient(160deg, #4B5C5E, #2F3B40 55%, #45504C);
+}
+
+.paper-slip.out {
+  transform: translateY(-85px);
+}
+
+.paper-slip.gone {
+  visibility: hidden;
+}
+
+.flap {
+  transition: transform .5s ease, z-index 0s .25s;
+}
+
+.flap.open {
+  z-index: 1;
+}
+
+.animation-stage.shake {
+  animation: envelope-shake .75s ease-in-out infinite;
+}
+
+@keyframes envelope-shake {
+  0%, 100% { transform: translate(-50%, -50%); }
+  12% { transform: translate(-52%, -51%) rotate(-3deg); }
+  26% { transform: translate(-48%, -53%) rotate(4deg); }
+  40% { transform: translate(-52%, -50%) rotate(-5deg); }
+  54% { transform: translate(-48%, -53%) rotate(5deg); }
+  68% { transform: translate(-51%, -51%) rotate(-3deg); }
+  82% { transform: translate(-49%, -50%) rotate(2deg); }
+}
+
+.skip-reveal {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 25;
+  display: none;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  padding: 8px 14px;
+  font-family: 'Caveat', cursive;
+  font-size: 23px;
+  color: var(--yellow);
+  cursor: pointer;
+}
+
+.skip-reveal span {
+  opacity: .75;
+  font-size: 19px;
+  margin-left: 6px;
+}
+
+.revealing .skip-reveal {
+  display: block;
+}
+
+.camera-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 26;
+  background: white;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sparkle {
+  position: fixed;
+  z-index: 24;
+  pointer-events: none;
+  line-height: 1;
+}
+
+@media(max-width: 700px) {
+  .revealing .message-side {
+    transform: translateY(50px);
+  }
 }

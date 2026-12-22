@@ -9,7 +9,8 @@ const report = {
     { label: "Sense of humor", stars: 5 },
     { label: "Loyalty", stars: 5 },
     { label: "Being dramatic", stars: 5 },
-    { label: "Ability to be normal", stars: 1 }
+    { label: "Ability to be normal", stars: 1 },
+    { label: "Lock in ability", stars: 2 }
   ],
   note: "Completely scientific. Definitely not biased."
 };

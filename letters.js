@@ -75,6 +75,28 @@ const letters = [
     signature: "XOXO Duru"
   },
   {
+    name: "Maya",
+    photo: "photos/maya-web.jpg",
+    caption: "Together ♡",
+    message: "Hii Soph!! wanted to say how lucky I feel to have you as a friend. you’re one of the kindest, most caring people I know and an incredible joy to be around. i’m super duper looking forward to the year ahead and wishing you a merry merry christmas!!",
+    signature: "- Maya 😁😁✨🐢🎄🌙⭐✨⚡🎄🎄🎄🧀🧀🐙"
+  },
+  {
+    name: "Sam",
+    photo: "photos/sam-web.jpg",
+    photoPosition: "50% 30%",
+    caption: "Together ♡",
+    message: "Wow. Look how far we’ve come. Sometimes I really can’t believe it’s been so long. The past 10 years with you have been so much fun, full of laughter and adventures, and I’m truly so thankful to you for everything you’ve done for me during our friendship. You have pushed me to try new things, to learn and adventure beyond what I would normally be comfortable with. Just being around you inspires me, you inspire me, with your dedication and excitement and outgoingness. Your support has truly meant so so much to me as you were there for me through the hardest times of my life, I hope I’ve said that enough that you really know it. I’ve loved growing up with you and watching both of us come into our own. It’s crazy to think how we used to be basically the same person when we’re so different now, but we’re still so connected. I will cherish our memories together forever, I love you so much!",
+    signature: "Sam ♡"
+  },
+  {
+    name: "Ida",
+    photo: "photos/ida-web.jpg",
+    caption: "Together ♡",
+    message: "I honestly can’t believe we’ve been dancing together for almost 8 years, and it’s going to feel so weird not seeing you at the studio every week. You’re seriously one of the nicest, most caring people I know, and I’m really going to miss having you there as such a responsible team leader who always keeps us focused and helps everyone out. You’ve always made rehearsals better just by being there, whether we were actually locking in on a routine or laughing when we messed up the choreography. College is so lucky to get someone as amazing and loving as you, and I’m genuinely going to miss you a ton.",
+    signature: "Ida ♡"
+  },
+  {
     name: "Ms Kato",
     photo: "photos/ms-kato.jpg",
     caption: "Together ♡",

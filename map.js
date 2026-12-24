@@ -35,6 +35,7 @@ const postcards = [
     photo: "photos/innout.jpg",
     message: "All of the milkshakes and fries we ordered after DS shows or football games." },
   { place: "Tap In", symbol: "✧", color: "tap",
+    photo: "photos/tapin-web.jpg", focus: "50% 25%",
     message: "All of the Sundays you spent studying on the way there and tappin' your little heart out for hours." },
   { place: "MV High School", symbol: "✎", color: "school",
     photo: "photos/MVHS-1.jpg", focus: "100% 0%", zoom: 1.4,
